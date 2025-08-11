@@ -37,8 +37,7 @@ export async function POST(req) {
     };
 
     data.messages.push(userPrompt);
-    await data.save();
-
+     
     // call the Deepseek API to get a chat completion
     const completion = await openai.chat.completions.create({
       messages: [{ role: "user", content: prompt }],
@@ -46,23 +45,12 @@ export async function POST(req) {
       store: true,
     });
 
-    // const message = completion.choices[0].message;
-    // message.timestamp = Date.now();
-    const aiContent = completion.choices?.[0]?.message?.content || "";
+    const message = completion.choices[0].message;
+    message.timestamp = Date.now();
+    data.messages.push(message);
+    data.save();
 
-    const aiMessage = {
-      role: "assistant",
-      content: aiContent,
-      timestamp: Date.now(),
-    };
-
-    data.messages.push(aiMessage);
-    await data.save();
-
-    // data.messages.push(message);
-    // data.save();
-
-    return NextResponse.json({ success: true, data: aiMessage });
+    return NextResponse.json({ success: true, data: message });
   } catch (error) {
     return NextResponse.json({ success: false, error: error.message });
   }
