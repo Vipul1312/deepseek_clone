@@ -32,6 +32,7 @@ export const AppContextProvider = ({ children }) => {
           }
         }
       );
+      fetchUsersChats();
     } catch (error) {
       toast.error(error.message);
     }
@@ -52,7 +53,7 @@ export const AppContextProvider = ({ children }) => {
         // if the user has no chats ,create one
         if(data.data.length === 0){
             await createNewChat();
-            return fetchUsersChats()
+            return fetchUsersChats();
         }else{
             // sort chats by updated date
             data.data.sort((a,b)=>new Date(b.updatedAt) - new Date(a.updatedAt));
@@ -62,18 +63,19 @@ export const AppContextProvider = ({ children }) => {
             console.log(data.data[0]);
         }
       } else {
-        toast.error(error.message);
+        toast.error(data.message)
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.message)
     }
   };
 
   useEffect(()=>{
     if(user){
-      fetchUsersChats();
+      fetchUsersChats()
     }
   },[user])
+
   const value = {
     user,
     chats,

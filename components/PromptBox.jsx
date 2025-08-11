@@ -3,6 +3,7 @@ import { useAppContext } from '@/context/AppContext';
 import axios from 'axios';
 import Image from 'next/image'
 import React, { useState } from 'react'
+import toast from 'react-hot-toast';
 
 const PromptBox = ({isLoading , setIsLoading}) => {
 
@@ -78,11 +79,14 @@ const PromptBox = ({isLoading , setIsLoading}) => {
                     }, i * 100 )
                 }
             } else{
-                toast.error(data.messages);
+                toast.error(data.message);
                 setPrompt(promptCopy)
             }
         } catch(error){
-
+            toast.error(error.message);
+            setPrompt(promptCopy)
+        } finally{
+            setIsLoading(false)
         }
     }
 
