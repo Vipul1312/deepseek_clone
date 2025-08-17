@@ -72,7 +72,7 @@ export const AppContextProvider = ({ children }) => {
 
   useEffect(()=>{
     if(user){
-      fetchUsersChats()
+      fetchUsersChats();
     }
   },[user])
 
